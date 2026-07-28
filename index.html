@@ -190,6 +190,23 @@
     font-family:'Unbounded'; font-size:13px; font-weight:600; color:var(--emerald);
   }
 
+  .ref-block{ text-align:left; }
+  .ref-row{ display:flex; gap:8px; }
+  .ref-row input{
+    flex:1; background:#081310; border:1px solid var(--line); border-radius:12px;
+    padding:12px 13px; color:var(--muted); font-family:'Manrope'; font-size:13px;
+    outline:none;
+  }
+  .ref-copy{
+    flex-shrink:0; border:none; border-radius:12px; padding:0 18px;
+    background: linear-gradient(135deg, var(--citrine), var(--citrine-deep)); color:#241a00;
+    font-family:'Manrope'; font-weight:800; font-size:13.5px; cursor:pointer;
+    transition: filter .15s ease, transform .15s ease;
+  }
+  .ref-copy:active{ transform: scale(0.96); }
+  .ref-copy.copied{ background: linear-gradient(135deg, var(--emerald), #08c47a); }
+  .ref-hint{ font-size:12px; color:var(--muted); margin-top:9px; }
+
   footer{ text-align:center; margin-top:34px; color:var(--muted); font-size:12px; line-height:1.8; }
   footer a{ color:var(--emerald); text-decoration:none; }
 
@@ -303,6 +320,15 @@
       <h3>You're on the list</h3>
       <p>We'll notify you at the email you provided when FAN HQ opens. Keep an eye on <a href="https://x.com" style="color:var(--emerald);text-decoration:none;">X</a> for drop updates.</p>
       <div class="position-badge">✦ Whitelist Confirmed</div>
+
+      <div class="ref-block">
+        <label style="text-align:left; margin-top:22px;">Your referral link</label>
+        <div class="ref-row">
+          <input type="text" id="refLink" readonly>
+          <button class="ref-copy" id="copyRefBtn">Copy</button>
+        </div>
+        <p class="ref-hint">Share this link — referrals move you up the whitelist.</p>
+      </div>
     </div>
 
   </div>
@@ -318,6 +344,7 @@
   const FEE_RECEIVER = "0x580Aab97021D7D379c8d26444eAae332C3014ba7";
   const FEE_WEI_HEX = "0x28048c5ec000"; // 0.000044 ETH in wei, hex
   const BASE_CHAIN_ID_HEX = "0x2105"; // 8453
+  const SITE_URL = "https://fan-hq.vercel.app/";
   const BASE_PARAMS = {
     chainId: BASE_CHAIN_ID_HEX,
     chainName: "Base Mainnet",
@@ -328,6 +355,22 @@
 
   let userAccount = null;
   let savedInfo = null;
+
+  // Capture inbound referral code, e.g. https://fan-hq.vercel.app/?ref=abc123
+  const urlParams = new URLSearchParams(window.location.search);
+  const referredBy = urlParams.get('ref');
+  if (referredBy) {
+    try { localStorage.setItem('fanhq_referred_by', referredBy); } catch(e) {}
+  }
+
+  function makeRefCode(address, email){
+    const base = (address || email || Math.random().toString(36)).toLowerCase();
+    let hash = 0;
+    for (let i = 0; i < base.length; i++){
+      hash = ((hash << 5) - hash + base.charCodeAt(i)) | 0;
+    }
+    return Math.abs(hash).toString(36).slice(0, 8);
+  }
 
   const formStep = document.getElementById('formStep');
   const walletStep = document.getElementById('walletStep');
@@ -360,7 +403,7 @@
     }
     if (!handle.startsWith('@')) handle = '@' + handle;
 
-    savedInfo = { email, handle, ts: Date.now() };
+    savedInfo = { email, handle, ts: Date.now(), referredBy: referredBy || null };
 
     try {
       const existing = JSON.parse(localStorage.getItem('fanhq_waitlist') || '[]');
@@ -437,11 +480,42 @@
       mainCard.querySelectorAll('#formStep, #walletStep').forEach(s => s.style.display = 'none');
       successCard.classList.add('show');
 
+      const refCode = makeRefCode(userAccount, savedInfo ? savedInfo.email : null);
+      const refLink = SITE_URL + '?ref=' + refCode;
+      document.getElementById('refLink').value = refLink;
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('fanhq_waitlist') || '[]');
+        if (existing.length){
+          existing[existing.length - 1].refCode = refCode;
+          existing[existing.length - 1].wallet = userAccount;
+          localStorage.setItem('fanhq_waitlist', JSON.stringify(existing));
+        }
+        localStorage.setItem('fanhq_my_ref_code', refCode);
+      } catch(e) {}
+
     } catch (err) {
       btn.disabled = false;
       btn.textContent = "Confirm Whitelist Spot";
       showStatus(walletStatus, "Transaction was rejected or failed. Try again.", "err");
     }
+  });
+
+  document.getElementById('copyRefBtn').addEventListener('click', () => {
+    const input = document.getElementById('refLink');
+    input.select();
+    input.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(input.value).then(() => {
+      const btn = document.getElementById('copyRefBtn');
+      btn.textContent = "Copied";
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = "Copy";
+        btn.classList.remove('copied');
+      }, 1800);
+    }).catch(() => {
+      document.execCommand('copy');
+    });
   });
 </script>
 </body>
