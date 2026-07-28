@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>FAN HQ — Waitlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #060b09;
+    --bg-2: #0c1712;
+    --card: #0f1b16;
+    --emerald: #12e08a;
+    --emerald-deep: #0a8f5a;
+    --citrine: #ffd23f;
+    --citrine-deep: #d99e00;
+    --ice: #eafff4;
+    --muted: #8fae9f;
+    --line: rgba(234,255,244,0.09);
+    --danger: #ff6b6b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: radial-gradient(140% 100% at 15% -10%, #0e2018 0%, var(--bg) 45%), var(--bg);
+    color: var(--ice);
+    font-family: 'Manrope', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(90% 60% at 50% 0%, black, transparent 75%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{ position:relative; z-index:1; max-width:560px; margin:0 auto; padding: 28px 20px 80px; }
+
+  /* ---------- header ---------- */
+  header{ display:flex; align-items:center; justify-content:space-between; margin-bottom: 34px; }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:'Unbounded'; font-weight:800; font-size:15px; letter-spacing:0.5px; }
+  .logo-mark{ width:26px; height:26px; position:relative; }
+  .logo-mark svg{ width:100%; height:100%; }
+  .chain-pill{
+    font-size:11px; font-weight:700; letter-spacing:0.4px;
+    color:var(--emerald); background:rgba(18,224,138,0.08);
+    border:1px solid rgba(18,224,138,0.35);
+    padding:6px 11px; border-radius:100px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .chain-pill::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--emerald); box-shadow:0 0 8px var(--emerald); }
+
+  /* ---------- hero / crystal signature ---------- */
+  .hero{ text-align:center; padding: 10px 0 8px; }
+  .gem-stage{ width:210px; height:210px; margin: 0 auto 6px; position:relative; }
+  .gem{
+    width:100%; height:100%;
+    position:relative;
+    animation: float 5s ease-in-out infinite;
+  }
+  @keyframes float{ 0%,100%{ transform:translateY(0px) rotate(0deg);} 50%{ transform:translateY(-10px) rotate(1.5deg);} }
+  .facet{ position:absolute; }
+  .gem svg{ width:100%; height:100%; overflow:visible; }
+  .facet-path{ transition: opacity .4s ease; }
+
+  .eyebrow{
+    font-size:12.5px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    color: var(--citrine); margin-bottom:14px;
+  }
+  h1{
+    font-family:'Unbounded'; font-weight:900;
+    font-size: clamp(38px, 10vw, 54px);
+    line-height:0.98;
+    letter-spacing:-1px;
+    background: linear-gradient(180deg, #ffffff 0%, #d9ffe9 55%, var(--emerald) 130%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:16px;
+  }
+  .sub{ color:var(--muted); font-size:15.5px; line-height:1.6; max-width:400px; margin:0 auto 26px; }
+
+  .meta-row{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom: 38px; }
+  .meta-chip{
+    font-size:12.5px; font-weight:600; color:var(--ice);
+    background: var(--card); border:1px solid var(--line);
+    padding:8px 14px; border-radius:10px;
+    display:flex; align-items:center; gap:7px;
+  }
+  .meta-chip b{ color:var(--emerald); font-weight:800; }
+
+  .perks-row{
+    display:flex; flex-direction:column; gap:9px;
+    max-width: 320px; margin: 0 auto 6px;
+    text-align:left;
+  }
+  .perk{
+    display:flex; align-items:center; gap:10px;
+    font-size:13px; font-weight:600; color:var(--ice);
+    background: rgba(18,224,138,0.05);
+    border:1px solid var(--line);
+    padding:9px 13px; border-radius:10px;
+  }
+  .perk-ico{ font-size:15px; line-height:1; flex-shrink:0; }
+
+  /* ---------- card ---------- */
+  .card{
+    background: linear-gradient(180deg, var(--card), #0b1512);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding: 26px;
+    position:relative;
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .card::before{
+    content:""; position:absolute; inset:-1px; border-radius:20px; padding:1px;
+    background: linear-gradient(135deg, rgba(18,224,138,0.5), rgba(255,210,63,0.0) 40%, rgba(255,210,63,0.35) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events:none;
+  }
+  .step-label{ display:flex; align-items:center; gap:10px; font-size:11.5px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:16px; }
+  .step-num{ width:20px; height:20px; border-radius:6px; background:rgba(18,224,138,0.12); border:1px solid rgba(18,224,138,0.4); color:var(--emerald); display:flex; align-items:center; justify-content:center; font-size:11px; font-family:'Unbounded'; }
+
+  label{ display:block; font-size:13px; font-weight:600; color:var(--muted); margin: 16px 0 7px; }
+  label:first-of-type{ margin-top:0; }
+  input[type=email], input[type=text]{
+    width:100%; background:#081310; border:1px solid var(--line); border-radius:12px;
+    padding:14px 15px; color:var(--ice); font-family:'Manrope'; font-size:15px;
+    outline:none; transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  input::placeholder{ color:#4d6a5c; }
+  input:focus{ border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(18,224,138,0.15); }
+
+  .btn{
+    width:100%; border:none; border-radius:12px; padding:15px 18px;
+    font-family:'Manrope'; font-weight:800; font-size:15px; letter-spacing:0.2px;
+    cursor:pointer; margin-top:20px; display:flex; align-items:center; justify-content:center; gap:9px;
+    transition: transform .15s ease, filter .15s ease, opacity .15s ease;
+  }
+  .btn:active{ transform: scale(0.98); }
+  .btn-primary{ background: linear-gradient(135deg, var(--emerald), #08c47a); color:#04150e; box-shadow: 0 12px 30px -12px rgba(18,224,138,0.55); }
+  .btn-primary:hover{ filter:brightness(1.07); }
+  .btn-gold{ background: linear-gradient(135deg, var(--citrine), var(--citrine-deep)); color:#241a00; box-shadow: 0 12px 30px -12px rgba(255,210,63,0.45); }
+  .btn-gold:hover{ filter:brightness(1.06); }
+  .btn:disabled{ opacity:0.45; cursor:not-allowed; filter:none; box-shadow:none; }
+  .btn-outline{
+    background:transparent; border:1px solid var(--line); color:var(--ice);
+  }
+
+  .divider{ display:flex; align-items:center; gap:12px; margin:26px 0; color:var(--muted); font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .divider::before,.divider::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+  .wallet-box{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:#081310; border:1px solid var(--line); border-radius:12px; padding:12px 14px;
+    font-size:13.5px; color:var(--muted); margin-bottom:6px; word-break:break-all;
+  }
+  .wallet-box.connected{ border-color: rgba(18,224,138,0.4); color:var(--ice); }
+  .dot{ width:8px; height:8px; border-radius:50%; background:#3a5548; flex-shrink:0; }
+  .dot.on{ background:var(--emerald); box-shadow:0 0 8px var(--emerald); }
+
+  .fee-note{ font-size:12.5px; color:var(--muted); line-height:1.6; margin-top:10px; }
+  .fee-note b{ color:var(--citrine); font-weight:700; }
+
+  .status{
+    font-size:13px; font-weight:600; padding:12px 14px; border-radius:10px; margin-top:14px;
+    display:none; align-items:center; gap:8px;
+  }
+  .status.show{ display:flex; }
+  .status.ok{ background:rgba(18,224,138,0.1); color:var(--emerald); border:1px solid rgba(18,224,138,0.3); }
+  .status.err{ background:rgba(255,107,107,0.1); color:var(--danger); border:1px solid rgba(255,107,107,0.3); }
+  .status.pending{ background:rgba(255,210,63,0.08); color:var(--citrine); border:1px solid rgba(255,210,63,0.3); }
+
+  .success-card{ display:none; text-align:center; padding: 10px 4px 4px; }
+  .success-card.show{ display:block; }
+  .success-check{ width:56px; height:56px; margin:0 auto 16px; }
+  .success-card h3{ font-family:'Unbounded'; font-size:20px; margin-bottom:8px; }
+  .success-card p{ color:var(--muted); font-size:14px; line-height:1.6; }
+  .position-badge{
+    display:inline-flex; align-items:center; gap:8px; margin-top:16px;
+    background:linear-gradient(135deg, rgba(18,224,138,0.12), rgba(255,210,63,0.08));
+    border:1px solid rgba(18,224,138,0.3); padding:10px 18px; border-radius:100px;
+    font-family:'Unbounded'; font-size:13px; font-weight:600; color:var(--emerald);
+  }
+
+  footer{ text-align:center; margin-top:34px; color:var(--muted); font-size:12px; line-height:1.8; }
+  footer a{ color:var(--emerald); text-decoration:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    .gem{ animation:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 2 L21 8 L18 20 L6 20 L3 8 Z" fill="url(#gLogo)" stroke="#eaffF4" stroke-opacity="0.15" stroke-width="0.5"/>
+          <defs>
+            <linearGradient id="gLogo" x1="3" y1="2" x2="21" y2="20">
+              <stop offset="0%" stop-color="#12e08a"/>
+              <stop offset="100%" stop-color="#ffd23f"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      FAN HQ
+    </div>
+    <div class="chain-pill">Base Mainnet</div>
+  </header>
+
+  <div class="hero">
+    <div class="gem-stage">
+      <div class="gem" id="gem">
+        <svg viewBox="0 0 200 200" fill="none">
+          <defs>
+            <linearGradient id="g1" x1="20" y1="10" x2="180" y2="60"><stop offset="0%" stop-color="#e9ffe0"/><stop offset="100%" stop-color="#12e08a"/></linearGradient>
+            <linearGradient id="g2" x1="10" y1="60" x2="100" y2="200"><stop offset="0%" stop-color="#0a8f5a"/><stop offset="100%" stop-color="#062f21"/></linearGradient>
+            <linearGradient id="g3" x1="100" y1="60" x2="190" y2="200"><stop offset="0%" stop-color="#0fce7c"/><stop offset="100%" stop-color="#08a663"/></linearGradient>
+            <linearGradient id="g4" x1="60" y1="60" x2="140" y2="140"><stop offset="0%" stop-color="#ffe98a"/><stop offset="100%" stop-color="#ffd23f"/></linearGradient>
+            <linearGradient id="g5" x1="20" y1="55" x2="180" y2="65"><stop offset="0%" stop-color="#d9ffe9"/><stop offset="100%" stop-color="#7be8b6"/></linearGradient>
+          </defs>
+          <polygon class="facet-path" points="100,8 30,58 170,58" fill="url(#g1)"/>
+          <polygon class="facet-path" points="30,58 100,58 65,135" fill="url(#g2)" opacity="0.92"/>
+          <polygon class="facet-path" points="170,58 100,58 135,135" fill="url(#g3)" opacity="0.92"/>
+          <polygon class="facet-path" points="100,58 65,135 100,192" fill="url(#g4)" opacity="0.95"/>
+          <polygon class="facet-path" points="100,58 135,135 100,192" fill="url(#g2)" opacity="0.85"/>
+          <polygon class="facet-path" points="30,58 100,58 170,58" fill="none" stroke="url(#g5)" stroke-width="1.2" opacity="0.6"/>
+          <polygon points="100,8 30,58 170,58" fill="none" stroke="#eaffF4" stroke-opacity="0.35" stroke-width="1"/>
+          <polygon points="30,58 100,58 65,135" fill="none" stroke="#eaffF4" stroke-opacity="0.2" stroke-width="1"/>
+          <polygon points="170,58 100,58 135,135" fill="none" stroke="#eaffF4" stroke-opacity="0.2" stroke-width="1"/>
+          <polygon points="100,58 65,135 100,192" fill="none" stroke="#eaffF4" stroke-opacity="0.25" stroke-width="1"/>
+          <polygon points="100,58 135,135 100,192" fill="none" stroke="#eaffF4" stroke-opacity="0.15" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="eyebrow">Early Access Registry</div>
+    <h1>FAN HQ</h1>
+    <p class="sub">Where fans stop scrolling and start owning the culture. Reserve your place before the gate opens.</p>
+
+    <div class="meta-row">
+      <div class="meta-chip"><b>Supply</b>&nbsp;TBA</div>
+      <div class="meta-chip"><b>Chain</b>&nbsp;Base</div>
+      <div class="meta-chip"><b>Access</b>&nbsp;Whitelist</div>
+    </div>
+
+    <div class="perks-row">
+      <div class="perk"><span class="perk-ico">🎟️</span>Guaranteed spot, no gas wars</div>
+      <div class="perk"><span class="perk-ico">⚡</span>First look at supply &amp; price</div>
+      <div class="perk"><span class="perk-ico">🥇</span>Founding member status</div>
+    </div>
+  </div>
+
+  <div class="card" id="mainCard">
+
+    <div id="formStep">
+      <div class="step-label"><span class="step-num">1</span> Register your spot</div>
+
+      <label for="email">Email address</label>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+
+      <label for="xhandle">X (Twitter) username</label>
+      <input type="text" id="xhandle" placeholder="@yourhandle">
+
+      <button class="btn btn-primary" id="submitInfoBtn">
+        Save my spot →
+      </button>
+
+      <div class="status" id="formStatus"></div>
+    </div>
+
+    <div id="walletStep" style="display:none;">
+      <div class="divider">Then verify on-chain</div>
+      <div class="step-label"><span class="step-num">2</span> Connect &amp; confirm</div>
+
+      <div class="wallet-box" id="walletBox">
+        <span id="walletText">No wallet connected</span>
+        <span class="dot" id="walletDot"></span>
+      </div>
+
+      <button class="btn btn-outline" id="connectBtn">Connect Wallet</button>
+      <button class="btn btn-gold" id="signBtn" disabled>Confirm Whitelist Spot</button>
+
+      <p class="fee-note">A small network confirmation fee of <b>0.000044 ETH</b> on <b>Base Mainnet</b> is required to lock in your whitelist position. This is a network-level confirmation, not a purchase.</p>
+
+      <div class="status" id="walletStatus"></div>
+    </div>
+
+    <div class="success-card" id="successCard">
+      <svg class="success-check" viewBox="0 0 56 56" fill="none">
+        <circle cx="28" cy="28" r="27" fill="rgba(18,224,138,0.1)" stroke="#12e08a" stroke-width="1.5"/>
+        <path d="M17 29 L24 36 L39 20" stroke="#12e08a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <h3>You're on the list</h3>
+      <p>We'll notify you at the email you provided when FAN HQ opens. Keep an eye on <a href="https://x.com" style="color:var(--emerald);text-decoration:none;">X</a> for drop updates.</p>
+      <div class="position-badge">✦ Whitelist Confirmed</div>
+    </div>
+
+  </div>
+
+  <footer>
+    FAN HQ is an independent community project on Base.<br>
+    Not affiliated with Coinbase or the Base Foundation.
+  </footer>
+
+</div>
+
+<script>
+  const FEE_RECEIVER = "0x580Aab97021D7D379c8d26444eAae332C3014ba7";
+  const FEE_WEI_HEX = "0x28048c5ec000"; // 0.000044 ETH in wei, hex
+  const BASE_CHAIN_ID_HEX = "0x2105"; // 8453
+  const BASE_PARAMS = {
+    chainId: BASE_CHAIN_ID_HEX,
+    chainName: "Base Mainnet",
+    nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+    rpcUrls: ["https://mainnet.base.org"],
+    blockExplorerUrls: ["https://basescan.org"]
+  };
+
+  let userAccount = null;
+  let savedInfo = null;
+
+  const formStep = document.getElementById('formStep');
+  const walletStep = document.getElementById('walletStep');
+  const successCard = document.getElementById('successCard');
+  const mainCard = document.getElementById('mainCard');
+
+  const formStatus = document.getElementById('formStatus');
+  const walletStatus = document.getElementById('walletStatus');
+
+  function showStatus(el, msg, type){
+    el.textContent = msg;
+    el.className = 'status show ' + type;
+  }
+
+  function isValidEmail(v){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+
+  document.getElementById('submitInfoBtn').addEventListener('click', () => {
+    const email = document.getElementById('email').value.trim();
+    let handle = document.getElementById('xhandle').value.trim();
+
+    if (!isValidEmail(email)){
+      showStatus(formStatus, "Enter a valid email address.", "err");
+      return;
+    }
+    if (!handle){
+      showStatus(formStatus, "Enter your X username.", "err");
+      return;
+    }
+    if (!handle.startsWith('@')) handle = '@' + handle;
+
+    savedInfo = { email, handle, ts: Date.now() };
+
+    try {
+      const existing = JSON.parse(localStorage.getItem('fanhq_waitlist') || '[]');
+      existing.push(savedInfo);
+      localStorage.setItem('fanhq_waitlist', JSON.stringify(existing));
+    } catch(e) {}
+
+    showStatus(formStatus, "Info saved. Now confirm on-chain below.", "ok");
+    formStep.querySelectorAll('input, button').forEach(el => el.disabled = true);
+    walletStep.style.display = 'block';
+    walletStep.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  document.getElementById('connectBtn').addEventListener('click', async () => {
+    if (!window.ethereum){
+      showStatus(walletStatus, "No wallet found. Open this page inside your wallet's browser (Bitget Wallet, MetaMask, Trust Wallet).", "err");
+      return;
+    }
+    try {
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      userAccount = accounts[0];
+
+      try {
+        await window.ethereum.request({
+          method: 'wallet_switchEthereumChain',
+          params: [{ chainId: BASE_CHAIN_ID_HEX }]
+        });
+      } catch (switchErr) {
+        if (switchErr.code === 4902) {
+          await window.ethereum.request({
+            method: 'wallet_addEthereumChain',
+            params: [BASE_PARAMS]
+          });
+        } else {
+          throw switchErr;
+        }
+      }
+
+      document.getElementById('walletBox').classList.add('connected');
+      document.getElementById('walletDot').classList.add('on');
+      document.getElementById('walletText').textContent =
+        userAccount.slice(0,6) + '...' + userAccount.slice(-4) + ' · Base';
+      document.getElementById('signBtn').disabled = false;
+      document.getElementById('connectBtn').textContent = "Wallet Connected";
+      document.getElementById('connectBtn').disabled = true;
+      showStatus(walletStatus, "Wallet connected on Base. Tap confirm to finish.", "ok");
+    } catch (err) {
+      showStatus(walletStatus, "Connection cancelled or failed.", "err");
+    }
+  });
+
+  document.getElementById('signBtn').addEventListener('click', async () => {
+    if (!userAccount){
+      showStatus(walletStatus, "Connect your wallet first.", "err");
+      return;
+    }
+    const btn = document.getElementById('signBtn');
+    btn.disabled = true;
+    btn.textContent = "Confirming...";
+    showStatus(walletStatus, "Waiting for confirmation in your wallet...", "pending");
+
+    try {
+      const txHash = await window.ethereum.request({
+        method: 'eth_sendTransaction',
+        params: [{
+          from: userAccount,
+          to: FEE_RECEIVER,
+          value: FEE_WEI_HEX
+        }]
+      });
+
+      showStatus(walletStatus, "Transaction sent: " + txHash.slice(0,10) + "...", "ok");
+
+      mainCard.querySelectorAll('#formStep, #walletStep').forEach(s => s.style.display = 'none');
+      successCard.classList.add('show');
+
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "Confirm Whitelist Spot";
+      showStatus(walletStatus, "Transaction was rejected or failed. Try again.", "err");
+    }
+  });
+</script>
+</body>
+</html>
